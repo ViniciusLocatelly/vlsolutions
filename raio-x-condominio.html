@@ -139,6 +139,10 @@
   .rx-faq summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none}
   .rx-faq summary::-webkit-details-marker{display:none}
   .rx-faq details p{margin-top:10px;color:#3a3a3a;font-size:15px;line-height:1.6}
+  .rx-trava{margin-top:32px}
+  .rx-aceite{display:flex!important;gap:10px;align-items:flex-start;font-size:13px!important;letter-spacing:0!important;text-transform:none!important;font-weight:400!important;color:rgba(255,255,255,.7)!important;cursor:pointer}
+  .rx-aceite input{width:18px!important;height:18px;margin-top:2px;flex:none;accent-color:var(--dourado)}
+  .rx-gerro{color:#ff8a80;font-size:14px;min-height:0}
   [hidden]{display:none!important}
   @media(max-width:640px){.rx-kpis,.rx-passos{grid-template-columns:1fr}.rx-form{grid-template-columns:1fr}.rx-ficha,.rx-cta{padding:22px 18px}}
 </style>
@@ -184,6 +188,31 @@
     <div id="rxAvisos"></div>
   </div>
 
+  <div class="rx-cta rx-trava" id="rxTrava" hidden>
+    <h3>Liberar a lista completa <em>deste prédio</em></h3>
+    <p>Encontramos <b id="rxTravaQtd" style="color:var(--dourado)"></b> pontos de atenção, cada um com a norma de referência e a prioridade. Diga quem está consultando para ver a lista.</p>
+    <form class="rx-form" id="rxGate" novalidate>
+      <div><label for="gNome">Seu nome</label><input id="gNome" autocomplete="name" required></div>
+      <div><label for="gFuncao">Você é</label>
+        <select id="gFuncao" required>
+          <option value="">Selecione</option>
+          <option value="SINDICO">Síndico</option>
+          <option value="SINDICO_PROF">Síndico profissional</option>
+          <option value="GERENTE_CARTEIRA">Administradora de condomínios</option>
+          <option value="CONSELHEIRO">Conselheiro ou subsíndico</option>
+          <option value="MORADOR">Morador</option>
+          <option value="OUTRO">Outro</option>
+        </select>
+      </div>
+      <div><label for="gTel">WhatsApp</label><input id="gTel" inputmode="tel" autocomplete="tel" placeholder="(27) 99999-9999" required></div>
+      <div><label for="gEmail">E-mail (opcional)</label><input id="gEmail" type="email" autocomplete="email"></div>
+      <label class="full rx-aceite"><input type="checkbox" id="gAceite"> <span>Autorizo a VLSolutions a guardar estes dados e me procurar sobre este prédio. Posso pedir a exclusão a qualquer momento.</span></label>
+      <div class="full rx-gerro" id="gErro" role="alert"></div>
+      <button type="submit" id="gBtn">Ver a lista completa</button>
+      <div class="rx-lgpd">Usamos seu nome e WhatsApp só para retornar sobre este condomínio. <a href="/politica-de-privacidade.html">Política de privacidade</a>.</div>
+    </form>
+  </div>
+
   <div class="rx-sec" id="secAgir"><div class="rx-sec-t t-agir">Agir agora</div><div id="lstAgir"></div></div>
   <div class="rx-sec" id="secProg"><div class="rx-sec-t t-prog">Programar</div><div id="lstProg"></div></div>
   <div class="rx-sec" id="secRot"><div class="rx-sec-t t-rot">Rotina obrigatória do síndico</div><div id="lstRot"></div></div>
@@ -205,7 +234,7 @@
       </div>
       <div class="full"><label for="lTel">WhatsApp</label><input id="lTel" inputmode="tel" placeholder="(27) 99999-9999" required></div>
       <button type="submit">Receber o Raio-x completo pelo WhatsApp</button>
-      <div class="rx-lgpd">Ao enviar, você abre uma conversa no WhatsApp com a VLSolutions levando o CNPJ consultado. Nada é gravado neste site. <a href="/politica-de-privacidade.html">Política de privacidade</a>.</div>
+      <div class="rx-lgpd">Ao enviar, você abre uma conversa no WhatsApp com a VLSolutions levando o CNPJ consultado. <a href="/politica-de-privacidade.html">Política de privacidade</a>.</div>
     </form>
   </div>
 </div>
@@ -222,7 +251,7 @@
 <section class="rx-faq">
   <div class="a-rel-lbl">Dúvidas</div>
   <details><summary>De onde vêm os dados do Raio-x?</summary><p>Dos dados públicos do CNPJ na Receita Federal: nome, endereço, situação cadastral e data de abertura. A idade do prédio é estimada pela data de abertura do CNPJ, que costuma coincidir com a instalação do condomínio.</p></details>
-  <details><summary>A consulta fica guardada?</summary><p>Não. A consulta é feita direto do seu navegador e o site da VLSolutions não grava o CNPJ consultado. Só recebemos os dados se você clicar para falar com a gente.</p></details>
+  <details><summary>A consulta fica guardada?</summary><p>A busca na Receita Federal é feita direto do seu navegador. Para liberar a lista completa, pedimos seu nome, sua função no condomínio e seu WhatsApp. Esses dados e o CNPJ consultado ficam com a VLSolutions apenas para retornarmos sobre este prédio, e você pode pedir a exclusão a qualquer momento.</p></details>
   <details><summary>O Raio-x substitui um laudo?</summary><p>Não. É uma triagem automática baseada na idade, na cidade e nas normas aplicáveis. O diagnóstico do estado real do prédio exige inspeção em campo por engenheiro habilitado, com ART registrada no CREA-ES.</p></details>
   <details><summary>Funciona para condomínios fora do Espírito Santo?</summary><p>A consulta funciona para qualquer condomínio do Brasil, mas as observações de legislação municipal e de ambiente litorâneo foram calibradas para o Espírito Santo, onde a VLSolutions atende.</p></details>
 </section>
@@ -253,6 +282,17 @@
   var API = 'https://brasilapi.com.br/api/cnpj/v1/';
   var LITORAL_ES = ['VITORIA','VILA VELHA','SERRA','GUARAPARI','ANCHIETA','PIUMA','ITAPEMIRIM','MARATAIZES','PRESIDENTE KENNEDY','ARACRUZ','FUNDAO','LINHARES','SAO MATEUS','CONCEICAO DA BARRA'];
   var atual = null;
+  // Lead (desde 04/12/2026): a lista completa abre depois de nome, funcao e WhatsApp; os dados vao para o Sistema-VLS.
+  var URL_LEAD = 'https://vls-crm.vlsolutions.workers.dev/api/publico/lead';
+  var URL_LEAD_RESERVA = 'https://crm.vlsolutions.com.br/api/publico/lead';
+  var CHAVE_LEAD = 'vls-rx-lead';
+  var enviados = {};
+  function leadGuardado() { try { return JSON.parse(sessionStorage.getItem(CHAVE_LEAD) || 'null'); } catch (e) { return null; } }
+  function enviarLead(dados) {
+    var corpo = JSON.stringify(dados);
+    function tentar(url) { return fetch(url, { method: 'POST', body: corpo, keepalive: true }).then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r; }); }
+    return tentar(URL_LEAD).catch(function () { return tentar(URL_LEAD_RESERVA); });
+  }
 
   var $ = function (id) { return document.getElementById(id); };
   function semAcento(s) { return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().trim(); }
@@ -381,11 +421,32 @@
     [['lstAgir', 'secAgir', ag], ['lstProg', 'secProg', pr], ['lstRot', 'secRot', ro]].forEach(function (g) {
       var box = $(g[0]); box.innerHTML = '';
       g[2].forEach(function (i) { box.appendChild(card(i)); });
-      $(g[1]).hidden = g[2].length === 0;
+      $(g[1]).dataset.qtd = g[2].length;
     });
+    $('rxTravaQtd').textContent = r.itens.length;
+    var g = leadGuardado();
+    if (g) { liberar(); registrarLead(g); } else travar();
     $('rxResultado').hidden = false;
     $('rxResultado').scrollIntoView({ behavior: 'smooth', block: 'start' });
     evento('raio_x_consulta', { condominio: condo ? 'sim' : 'nao', idade: a, municipio: d.municipio });
+  }
+
+  function travar() {
+    ['secAgir', 'secProg', 'secRot', 'rxCta'].forEach(function (id) { $(id).hidden = true; });
+    $('rxTrava').hidden = false;
+  }
+  function liberar() {
+    ['secAgir', 'secProg', 'secRot'].forEach(function (id) { $(id).hidden = $(id).dataset.qtd === '0'; });
+    $('rxCta').hidden = false;
+    $('rxTrava').hidden = true;
+    var g = leadGuardado();
+    if (g) { $('lNome').value = g.nome; $('lTel').value = g.whatsapp; }
+  }
+  function registrarLead(g) {
+    if (!atual || enviados[atual.d.cnpj]) return Promise.resolve();
+    enviados[atual.d.cnpj] = true;
+    return enviarLead({ cnpj: String(atual.d.cnpj), condominio: titulo(atual.d.razao_social), nome: g.nome, funcao: g.funcao, whatsapp: g.whatsapp,
+      email: g.email || '', consentimento: true, pagina: location.pathname }).catch(function () { enviados[atual.d.cnpj] = false; });
   }
 
   function consultar(c) {
@@ -405,6 +466,24 @@
 
   $('rxCnpj').addEventListener('input', function (e) { e.target.value = mascara(e.target.value); });
   $('rxBusca').addEventListener('submit', function (e) { e.preventDefault(); consultar($('rxCnpj').value.replace(/\D/g, '')); });
+
+  $('rxGate').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var erro = $('gErro'); erro.textContent = '';
+    var tel = $('gTel').value.replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '');
+    var g = { nome: $('gNome').value.trim(), funcao: $('gFuncao').value, whatsapp: tel, email: $('gEmail').value.trim() };
+    if (g.nome.length < 3) { erro.textContent = 'Informe seu nome.'; return; }
+    if (!g.funcao) { erro.textContent = 'Escolha sua função no condomínio.'; return; }
+    if (!/^\d{2}9\d{8}$/.test(tel)) { erro.textContent = 'Informe o WhatsApp com DDD, por exemplo (27) 99999-9999.'; return; }
+    if (!$('gAceite').checked) { erro.textContent = 'Marque a autorização para liberar a lista.'; return; }
+    var btn = $('gBtn'); btn.disabled = true; btn.textContent = 'Liberando...';
+    try { sessionStorage.setItem(CHAVE_LEAD, JSON.stringify(g)); } catch (x) {}
+    registrarLead(g).then(function () {
+      evento('raio_x_liberado', { funcao: g.funcao });
+      liberar();
+      $('secAgir').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }).then(function () { btn.disabled = false; btn.textContent = 'Ver a lista completa'; });
+  });
 
   $('rxLead').addEventListener('submit', function (e) {
     e.preventDefault();
