@@ -7,6 +7,8 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    "html_handling": "none"
+    "html_handling": "none",
+    // O worker roda antes dos arquivos, para o www sempre redirecionar ao dominio principal.
+    "run_worker_first": true
   }
 }

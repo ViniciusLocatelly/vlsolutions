@@ -1,4 +1,4 @@
-// MARCA-DE-VERSAO: site-worker-v2026-12-09a-igual-github-pages
+// MARCA-DE-VERSAO: site-worker-v2026-12-10a-www-redireciona
 // Site vlsolutions.com.br na Cloudflare, com o mesmo comportamento de enderecos do GitHub Pages:
 // arquivo existente sai como esta; /pasta/ abre /pasta/index.html; /pagina abre /pagina.html;
 // /pasta (sem barra) redireciona para /pasta/. O resto e 404.
@@ -15,7 +15,11 @@ export default {
     if (caminho.endsWith('/')) {
       const r = await buscar(caminho + 'index.html');
       if (r.status !== 404) return r;
-    } else if (!/\.[a-z0-9]+$/i.test(caminho)) {
+    } else if (/\.[a-z0-9]+$/i.test(caminho)) {
+      // Arquivo com extensao: entrega como esta (o worker roda antes dos arquivos por causa do www).
+      const r = await buscar(caminho);
+      if (r.status !== 404) return r;
+    } else {
       const r = await buscar(caminho + '.html');
       if (r.status !== 404) return r;
       const idx = await buscar(caminho + '/index.html');
