@@ -1,0 +1,12 @@
+{
+  // Site vlsolutions.com.br publicado na Cloudflare (plano gratuito).
+  // A Cloudflare publica sozinha a cada atualizacao na branch main do GitHub.
+  "name": "vls-site",
+  "main": "cloudflare/site-worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "html_handling": "none"
+  }
+}
