@@ -5,3 +5,4 @@ wrangler.jsonc
 cloudflare
 node_modules
 .wrangler
+scripts

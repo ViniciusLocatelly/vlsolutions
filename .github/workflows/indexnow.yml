@@ -1,0 +1,26 @@
+name: Avisar buscadores (IndexNow)
+
+# Depois de cada envio para a main, espera a Cloudflare publicar o site
+# e avisa o Bing (e quem usa IndexNow) das paginas que mudaram.
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'sitemap.xml']
+  workflow_dispatch:
+
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Esperar a publicacao na Cloudflare
+        run: sleep 150
+      - name: Avisar o IndexNow
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python3 scripts/indexnow.py --todas
+          else
+            python3 scripts/indexnow.py "${{ github.event.before }}" "${{ github.sha }}"
+          fi
