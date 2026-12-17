@@ -11,6 +11,14 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
     const caminho = url.pathname;
+    // Enderecos antigos que mudaram de nome: redirecionamento permanente (301).
+    const MOVIDAS = {
+      "/blog/como-entregamos-o-laudo-em-4-horas.html": "/blog/do-registro-em-campo-ao-laudo.html",
+    };
+    if (MOVIDAS[caminho]) {
+      url.pathname = MOVIDAS[caminho];
+      return Response.redirect(url.toString(), 301);
+    }
     const buscar = (p) => env.ASSETS.fetch(new Request(new URL(p + url.search, url), req));
     if (caminho.endsWith('/')) {
       const r = await buscar(caminho + 'index.html');
