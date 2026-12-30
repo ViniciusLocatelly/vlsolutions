@@ -114,7 +114,7 @@ footer{background:#060606;border-top:1px solid rgba(184,137,42,0.08);padding:26p
 .fl-v{font-family:'DM Serif Display',serif;font-size:18px;color:var(--dourado);font-style:italic;}
 .fl-l{font-family:'DM Serif Display',serif;font-size:18px;color:var(--branco);}
 .fl-s{font-size:10px;color:rgba(255,255,255,0.2);letter-spacing:.12em;margin-left:3px;padding-bottom:1px;align-self:flex-end;}
-footer small{font-size:11px;color:rgba(255,255,255,0.18);}
+footer small{font-size:11px;color:rgba(255,255,255,0.55);}
 .flinks{display:flex;gap:18px;align-items:center;}
 .flinks a{font-size:11px;color:rgba(255,255,255,0.26);text-decoration:none;transition:color .2s;}
 .flinks a:hover{color:var(--dourado);}
